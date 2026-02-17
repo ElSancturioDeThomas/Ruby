@@ -1,0 +1,37 @@
+<div class="app-container">
+  <div class="app-card">
+    <h1 class="app-card__title">Audit trail</h1>
+    <p class="list__meta">Recent changes to users and food preferences (last 200).</p>
+  </div>
+
+  <div class="app-card">
+    <% if @audit_records.any? %>
+      <table class="audit-table">
+        <thead>
+          <tr>
+            <th>When</th>
+            <th>Action</th>
+            <th>Record</th>
+            <th>By</th>
+            <th>Changes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @audit_records.each do |ar| %>
+            <tr>
+              <td><%= ar.created_at.strftime("%Y-%m-%d %H:%M") %></td>
+              <td><code><%= ar.action %></code></td>
+              <td><%= ar.auditable_type %> #<%= ar.auditable_id %></td>
+              <td><%= ar.whodunit %></td>
+              <td class="changes-cell" title="<%= ar.changes_json %>">
+                <%= truncate(ar.changes_json, length: 60) %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p>No audit entries yet. Create or edit a user or food preference to see entries here.</p>
+    <% end %>
+  </div>
+</div>

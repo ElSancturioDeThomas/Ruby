@@ -1,0 +1,30 @@
+<div class="app-container">
+  <div class="app-card">
+    <h1 class="app-card__title">Users</h1>
+    <%= link_to "New user", new_user_path, class: "btn btn--primary" %>
+  </div>
+
+  <div class="app-card">
+    <% if @users.any? %>
+      <ul class="list">
+        <% @users.each do |user| %>
+          <li class="list__item">
+            <div>
+              <strong><%= link_to user.name.presence || "Unnamed", user %></strong>
+              <% if user.email.present? %>
+                <span class="list__meta"> — <%= user.email %></span>
+              <% end %>
+              <span class="list__meta"> · <%= user.food_preferences.size %> preference<%= "s" if user.food_preferences.size != 1 %></span>
+            </div>
+            <div>
+              <%= link_to "Edit", edit_user_path(user), class: "btn btn--secondary" %>
+              <%= button_to "Delete", user, method: :delete, data: { turbo_confirm: "Delete this user and their preferences?" }, class: "btn btn--danger" %>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p>No users yet. <%= link_to "Add the first user", new_user_path %>.</p>
+    <% end %>
+  </div>
+</div>

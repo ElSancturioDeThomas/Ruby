@@ -1,0 +1,29 @@
+<%= form_with model: [user, food_preference], local: true do |f| %>
+  <% if food_preference.errors.any? %>
+    <div style="color: #c45c5c; margin-bottom: 1rem;">
+      <strong><%= pluralize(food_preference.errors.size, "error") %> prevented saving:</strong>
+      <ul style="margin: 0.25rem 0 0 1.25rem;">
+        <% food_preference.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= f.label :category %>
+    <%= f.text_field :category, placeholder: "e.g. Diet, Allergies, Favorites, Dislikes" %>
+  </div>
+  <div class="form-group">
+    <%= f.label :value %>
+    <%= f.text_field :value, placeholder: "e.g. Vegetarian, Peanuts, Spicy food" %>
+  </div>
+  <div class="form-group">
+    <%= f.label :notes %>
+    <%= f.text_area :notes, placeholder: "Optional details" %>
+  </div>
+  <div class="form-actions">
+    <%= f.submit food_preference.persisted? ? "Update preference" : "Add preference", class: "btn btn--primary" %>
+    <%= link_to "Cancel", user, class: "btn btn--secondary" %>
+  </div>
+<% end %>

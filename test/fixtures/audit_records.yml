@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  auditable: one
+  auditable_type: Auditable
+  action: MyString
+  changes_json: MyText
+  whodunit: MyString
+
+two:
+  auditable: two
+  auditable_type: Auditable
+  action: MyString
+  changes_json: MyText
+  whodunit: MyString

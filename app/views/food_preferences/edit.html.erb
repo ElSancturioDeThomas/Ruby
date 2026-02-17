@@ -1,0 +1,7 @@
+<div class="app-container">
+  <div class="app-card">
+    <h1 class="app-card__title">Edit food preference</h1>
+    <%= render "form", food_preference: @food_preference, user: @user %>
+    <%= link_to "Back to user", @user, class: "btn btn--secondary", style: "margin-top: 1rem;" %>
+  </div>
+</div>

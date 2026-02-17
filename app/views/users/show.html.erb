@@ -1,0 +1,38 @@
+<div class="app-container">
+  <div class="app-card">
+    <h1 class="app-card__title"><%= @user.name.presence || "User" %></h1>
+    <% if @user.email.present? %>
+      <p class="list__meta"><%= @user.email %></p>
+    <% end %>
+    <div class="form-actions" style="margin-top: 1rem;">
+      <%= link_to "Edit user", edit_user_path(@user), class: "btn btn--secondary" %>
+      <%= link_to "Add food preference", new_user_food_preference_path(@user), class: "btn btn--primary" %>
+      <%= link_to "Back to users", users_path, class: "btn btn--secondary" %>
+    </div>
+  </div>
+
+  <div class="app-card">
+    <h2 class="app-card__title">Food preferences</h2>
+    <% if @food_preferences.any? %>
+      <ul class="list">
+        <% @food_preferences.each do |fp| %>
+          <li class="list__item">
+            <div>
+              <strong><%= fp.category.presence || "Preference" %></strong>
+              <% if fp.value.present? %>: <%= fp.value %><% end %>
+              <% if fp.notes.present? %>
+                <span class="list__meta"> — <%= fp.notes %></span>
+              <% end %>
+            </div>
+            <div>
+              <%= link_to "Edit", edit_user_food_preference_path(@user, fp), class: "btn btn--secondary" %>
+              <%= button_to "Delete", user_food_preference_path(@user, fp), method: :delete, data: { turbo_confirm: "Remove this preference?" }, class: "btn btn--danger" %>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p>No food preferences yet. <%= link_to "Add one", new_user_food_preference_path(@user) %>.</p>
+    <% end %>
+  </div>
+</div>

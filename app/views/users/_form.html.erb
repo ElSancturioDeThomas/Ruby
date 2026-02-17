@@ -1,0 +1,25 @@
+<%= form_with model: user, local: true do |f| %>
+  <% if user.errors.any? %>
+    <div style="color: #c45c5c; margin-bottom: 1rem;">
+      <strong><%= pluralize(user.errors.size, "error") %> prevented saving:</strong>
+      <ul style="margin: 0.25rem 0 0 1.25rem;">
+        <% user.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= f.label :name %>
+    <%= f.text_field :name, placeholder: "e.g. Jamie" %>
+  </div>
+  <div class="form-group">
+    <%= f.label :email %>
+    <%= f.email_field :email, placeholder: "e.g. jamie@example.com" %>
+  </div>
+  <div class="form-actions">
+    <%= f.submit user.persisted? ? "Update user" : "Create user", class: "btn btn--primary" %>
+    <%= link_to "Cancel", user.persisted? ? user : users_path, class: "btn btn--secondary" %>
+  </div>
+<% end %>

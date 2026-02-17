@@ -1,0 +1,239 @@
+/*
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
+ * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
+ * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
+ * depending on specificity.
+ *
+ * Consider organizing styles into separate files for maintainability.
+ */
+
+/* Welcome page */
+.welcome {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: linear-gradient(160deg, #fef7f0 0%, #f5e6e8 50%, #ede8f0 100%);
+}
+
+.welcome__card {
+  text-align: center;
+  max-width: 28rem;
+  padding: 2.5rem 2rem;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 1rem;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+.welcome__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #2d2a32;
+  letter-spacing: -0.02em;
+}
+
+.welcome__tagline {
+  margin: 0 0 1.25rem;
+  font-size: 1rem;
+  color: #5c5766;
+  line-height: 1.5;
+}
+
+.welcome__hint {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #8a8494;
+}
+
+.welcome__hint code {
+  padding: 0.15em 0.45em;
+  font-size: 0.9em;
+  background: #f0eef4;
+  border-radius: 0.35rem;
+  color: #4a4556;
+}
+
+/* App layout */
+.app-page {
+  min-height: 100vh;
+  padding: 1.5rem;
+  background: linear-gradient(160deg, #fef7f0 0%, #f5e6e8 50%, #ede8f0 100%);
+}
+
+.app-nav {
+  max-width: 48rem;
+  margin: 0 auto 2rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.app-nav__link {
+  color: #5c5766;
+  text-decoration: none;
+  font-size: 0.9375rem;
+}
+
+.app-nav__link:hover {
+  color: #2d2a32;
+}
+
+.app-container {
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+.app-card {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 1rem;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  padding: 1.5rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.app-card__title {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #2d2a32;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn--primary {
+  background: #6b5b73;
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background: #5a4a62;
+}
+
+.btn--danger {
+  background: #c45c5c;
+  color: #fff;
+}
+
+.btn--danger:hover {
+  background: #a84a4a;
+}
+
+.btn--secondary {
+  background: #f0eef4;
+  color: #4a4556;
+}
+
+.btn--secondary:hover {
+  background: #e0dce8;
+}
+
+/* Forms */
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #4a4556;
+  margin-bottom: 0.25rem;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea {
+  width: 100%;
+  max-width: 24rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9375rem;
+  border: 1px solid #e0dce8;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.form-group textarea {
+  min-height: 4rem;
+  resize: vertical;
+}
+
+.form-actions {
+  margin-top: 1.25rem;
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Lists */
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.list__item {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #f0eef4;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.list__item:last-child {
+  border-bottom: none;
+}
+
+.list__meta {
+  font-size: 0.875rem;
+  color: #8a8494;
+}
+
+.audit-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.audit-table th,
+.audit-table td {
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #f0eef4;
+}
+
+.audit-table th {
+  font-weight: 600;
+  color: #4a4556;
+}
+
+.audit-table .changes-cell {
+  max-width: 18rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.audit-table code {
+  font-size: 0.8125rem;
+  background: #f0eef4;
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+}

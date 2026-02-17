@@ -1,0 +1,7 @@
+<div class="app-container">
+  <div class="app-card">
+    <h1 class="app-card__title">New user</h1>
+    <%= render "form", user: @user %>
+    <%= link_to "Back", users_path, class: "btn btn--secondary", style: "margin-top: 1rem;" %>
+  </div>
+</div>
